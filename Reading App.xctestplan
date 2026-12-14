@@ -1,0 +1,31 @@
+{
+  "configurations" : [
+    {
+      "id" : "3B7C66AB-28C3-43A7-86BE-AC9096E0FF10",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Reading App.xcodeproj",
+      "identifier" : "2DF5B1C42FE2C12100216D20",
+      "name" : "Reading App"
+    },
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Reading App.xcodeproj",
+        "identifier" : "55EFDB6830B4C58B00A6A0D3",
+        "name" : "Reading AppTests"
+      }
+    }
+  ],
+  "version" : 1
+}

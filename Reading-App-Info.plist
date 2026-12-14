@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>REVERSED_CLIENT_ID</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.887386758240-r9ght99tlgdvrlak06s895l4t7m2uh22</string>
+			</array>
+		</dict>
+	</array>
+	<key>GOOGLE_BOOKS_API_KEY</key>
+	<string>AIzaSyA80hQ8pgfIjJA1UazqX2IdOoEYalZoz2s</string>
+</dict>
+</plist>
