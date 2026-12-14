@@ -88,6 +88,7 @@ struct HomeView: View {
                     .toolbar(.hidden, for: .tabBar)
             }
         }
+        
         .task(id: authViewModel.currentUser?.uid) {
             guard authViewModel.isSignedIn else { return }
             await notificationStore.syncDeliveredSystemNotifications()
