@@ -148,23 +148,34 @@ class AuthViewModel: ObservableObject {
 
     // MARK: - Email / Password
 
+    @MainActor
     func signIn(email: String, password: String) async {
-        await MainActor.run { isLoading = true; errorMessage = nil; statusMessage = nil }
+        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !email.isEmpty && !password.isEmpty else {
+            errorMessage = "Please enter your email and password"
+            statusMessage = nil
+            return
+        }
+        
+        isLoading = true
+        errorMessage = nil
+        statusMessage = nil
+        defer{ isLoading = false }
+        
         do {
             let result = try await Auth.auth().signIn(withEmail: email, password: password)
             if !result.user.isEmailVerified {
                 try? await result.user.sendEmailVerification()
                 try Auth.auth().signOut()
-                await MainActor.run {
-                    errorMessage = "Verify your email before signing in. We sent you a new verification link."
-                }
+                errorMessage = "Verify your email before signing in. We sent you a new verification link."
             }
+            
         } catch {
-            await MainActor.run { errorMessage = AuthenticationMessage.text(for: error) }
+            errorMessage = AuthenticationMessage.text(for: error)
         }
-        await MainActor.run { isLoading = false }
     }
 
+    
     func signUp(name: String, email: String, password: String) async {
         await MainActor.run { isLoading = true; errorMessage = nil; statusMessage = nil }
         do {
